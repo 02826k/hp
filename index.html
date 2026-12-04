@@ -32,9 +32,7 @@
       width: 0 !important;
       height: 0 !important;
     }
-    body, main, header, footer, section {
-      transform: translateZ(0);
-      backface-visibility: hidden;
+    body {
       -webkit-font-smoothing: antialiased;
     }
     .card-hover {
@@ -106,11 +104,6 @@
         <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">게임 로비</h1>
         <p class="text-sm text-slate-400 mt-1">웹에서 편하게 즐기는 AI게임장 · 계정·VIP·즐겨찾기는 모바일과 공유됩니다</p>
       </div>
-      <button id="vipBannerBtn" type="button"
-        class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:brightness-110 text-amber-100 text-xs sm:text-sm font-black shadow-lg border border-purple-400/30 transition">
-        <span>👑</span>
-        <span>VIP 가입 · 7,000원 / 평생</span>
-      </button>
     </section>
 
     <!-- 검색 + 필터 -->
@@ -242,7 +235,7 @@
   </div>
 
   <!-- 로그인 / 회원가입 모달 -->
-  <div id="authModal" class="hidden fixed inset-0 bg-slate-950/75 flex items-center justify-center p-4 z-50">
+  <div id="authModal" class="hidden fixed inset-0 bg-slate-950/75 flex items-start justify-center pt-14 sm:pt-20 p-4 z-50 overflow-y-auto">
     <div class="w-full max-w-sm bg-slate-900 border border-amber-500/40 rounded-2xl p-5 shadow-2xl text-slate-100 modal-pop">
       <div class="flex items-center justify-between mb-2">
         <h2 class="text-base font-extrabold text-amber-300">🟨 AI게임장 통합 로그인</h2>
@@ -945,7 +938,6 @@
         vipModal.classList.remove('hidden');
       }
 
-      document.getElementById('vipBannerBtn').addEventListener('click', openVipModal);
 
       gameListEl.addEventListener('click', (e) => {
         const vipTrigger = e.target.closest('[data-vip-trigger="1"]');
