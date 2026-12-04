@@ -14,9 +14,21 @@
   <style>
     html, body {
       font-family: 'Noto Sans KR', 'Inter', sans-serif;
-      background: #0b1220;
+      background: #0b1220 !important;
+      background-image: none !important;
+      background-attachment: fixed;
       color: #e2e8f0;
       -webkit-tap-highlight-color: transparent;
+      min-height: 100%;
+    }
+    body::before,
+    body::after {
+      content: none !important;
+      display: none !important;
+    }
+    /* 배경 원/잔상 제거용 */
+    * {
+      -webkit-backface-visibility: hidden;
     }
     .card-hover {
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
@@ -45,7 +57,7 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- 상단 네비게이션 -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
         <a href="./" class="flex items-center gap-2.5 shrink-0">
