@@ -14,21 +14,28 @@
   <style>
     html, body {
       font-family: 'Noto Sans KR', 'Inter', sans-serif;
-      background: #0b1220 !important;
+      background-color: #0b1220 !important;
       background-image: none !important;
-      background-attachment: fixed;
+      background: #0b1220 !important;
       color: #e2e8f0;
       -webkit-tap-highlight-color: transparent;
       min-height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
     }
-    body::before,
-    body::after {
+    html::before, html::after,
+    body::before, body::after {
       content: none !important;
       display: none !important;
+      background: none !important;
+      width: 0 !important;
+      height: 0 !important;
     }
-    /* 배경 원/잔상 제거용 */
-    * {
-      -webkit-backface-visibility: hidden;
+    body, main, header, footer, section {
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      -webkit-font-smoothing: antialiased;
     }
     .card-hover {
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
@@ -149,7 +156,7 @@
   </footer>
 
   <!-- VIP 모달 -->
-  <div id="vipModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 overflow-y-auto">
+  <div id="vipModal" class="hidden fixed inset-0 bg-slate-950/80 flex items-center justify-center p-4 z-50 overflow-y-auto">
     <div class="w-full max-w-md bg-slate-900 border border-purple-500/50 rounded-2xl shadow-2xl overflow-hidden my-auto text-slate-100 modal-pop">
       <div class="bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-900 px-5 py-4 border-b border-purple-500/30 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
@@ -191,7 +198,7 @@
   </div>
 
   <!-- 웹 결제 안내 모달 -->
-  <div id="webPayNoticeModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-[60]">
+  <div id="webPayNoticeModal" class="hidden fixed inset-0 bg-slate-950/80 flex items-center justify-center p-4 z-[60]">
     <div class="w-full max-w-sm bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-emerald-400/60 rounded-3xl p-6 text-center shadow-2xl text-slate-100 modal-pop">
       <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-3xl">🛍️</div>
       <h3 class="text-lg font-black text-emerald-300 tracking-tight mb-2">Google Play 스토어 결제 안내</h3>
@@ -211,7 +218,7 @@
   </div>
 
   <!-- 공지 모달 -->
-  <div id="noticeModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+  <div id="noticeModal" class="hidden fixed inset-0 bg-slate-950/70 flex items-center justify-center p-4 z-50">
     <div class="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-5 text-slate-100 modal-pop">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-base font-black text-white flex items-center gap-1.5">
@@ -238,7 +245,7 @@
   </div>
 
   <!-- 로그인 / 회원가입 모달 -->
-  <div id="authModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+  <div id="authModal" class="hidden fixed inset-0 bg-slate-950/75 flex items-center justify-center p-4 z-50">
     <div class="w-full max-w-sm bg-slate-900 border border-amber-500/40 rounded-2xl p-5 shadow-2xl text-slate-100 modal-pop">
       <div class="flex items-center justify-between mb-2">
         <h2 class="text-base font-extrabold text-amber-300">🟨 AI게임장 통합 로그인</h2>
@@ -289,7 +296,7 @@
   </div>
 
   <!-- 별명 설정 모달 -->
-  <div id="googleNicknameModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-[60]">
+  <div id="googleNicknameModal" class="hidden fixed inset-0 bg-slate-950/85 flex items-center justify-center p-4 z-[60]">
     <div class="w-full max-w-sm bg-slate-900 border-2 border-sky-400/60 rounded-2xl p-5 shadow-2xl text-slate-100 modal-pop">
       <div class="text-center mb-3">
         <div class="text-3xl mb-1">✨</div>
@@ -320,7 +327,7 @@
   </div>
 
   <!-- 로그아웃 확인 -->
-  <div id="logoutConfirmModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+  <div id="logoutConfirmModal" class="hidden fixed inset-0 bg-slate-950/75 flex items-center justify-center p-4 z-50">
     <div class="w-full max-w-xs bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-5 text-slate-100 text-center modal-pop">
       <div class="text-2xl mb-2">👋</div>
       <h3 class="text-sm font-black text-white mb-1">로그아웃 하시겠습니까?</h3>
@@ -333,7 +340,7 @@
   </div>
 
   <!-- 관리자 비밀번호 초기화 -->
-  <div id="adminResetModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+  <div id="adminResetModal" class="hidden fixed inset-0 bg-slate-950/75 flex items-center justify-center p-4 z-50">
     <div class="w-full max-w-sm bg-slate-900 border border-rose-500/50 rounded-2xl p-5 shadow-2xl text-slate-100 modal-pop">
       <div class="flex items-center justify-between mb-2">
         <h2 class="text-base font-extrabold text-rose-400">🔑 비밀번호 초기화 (관리자)</h2>
